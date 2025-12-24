@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Patient Management System</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="Main.css" />
+</head>
+<body>
+<header>
+  <h1>Patient Management System</h1>
+</header>
+
+<main>
+  <!-- Patient Form -->
+  <section>
+    <h2>Add / Edit Patient</h2>
+    <form id="patientForm" novalidate>
+      <input type="hidden" id="patientId" />
+
+      <div class="field">
+        <label>First Name</label>
+        <input id="firstName" />
+        <small class="error"></small>
+      </div>
+
+      <div class="field">
+        <label>Last Name</label>
+        <input id="lastName" />
+        <small class="error"></small>
+      </div>
+
+      <div class="field">
+        <label>Date of Birth</label>
+        <input type="date" id="dob" />
+        <small class="error"></small>
+      </div>
+
+      <div class="field">
+        <label>Height (cm)</label>
+        <input type="number" id="height" />
+        <small class="error"></small>
+      </div>
+
+      <div class="field">
+        <label>Weight (kg)</label>
+        <input type="number" id="weight" />
+        <small class="error"></small>
+      </div>
+
+      <div class="field">
+        <label>Sex</label>
+        <select id="sex">
+          <option value="">Select</option>
+          <option value="male">Male</option>
+          <option value="female">Female</option>
+        </select>
+        <small class="error"></small>
+      </div>
+
+      <div class="field">
+        <label>Mobile</label>
+        <input id="mobile" />
+        <small class="error"></small>
+      </div>
+
+      <div class="field">
+        <label>Email</label>
+        <input id="email" />
+        <small class="error"></small>
+      </div>
+
+      <div class="field">
+        <label>Health Info (optional)</label>
+        <textarea id="health"></textarea>
+      </div>
+
+      <button type="submit">Save Patient</button>
+      <button type="reset" id="resetBtn">Clear</button>
+    </form>
+  </section>
+
+  <!-- Search -->
+  <section>
+    <h2>Search Patient</h2>
+    <input id="searchInput" placeholder="Search by name or mobile..." />
+  </section>
+
+  <!-- Patient List -->
+  <section>
+    <h2>All Patients</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Age</th>
+          <th>Sex</th>
+          <th>BMI</th>
+          <th>Category</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="patientTable"></tbody>
+    </table>
+    <p id="emptyState"></p>
+  </section>
+
+  <!-- Statistics -->
+  <section>
+    <h2>Statistics</h2>
+    <ul id="stats"></ul>
+  </section>
+</main>
+
+<script type="module" src="Main.js"></script>
+</body>
+</html>

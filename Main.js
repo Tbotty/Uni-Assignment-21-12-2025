@@ -4,8 +4,10 @@ const statsEl = document.getElementById("stats");
 const searchInput = document.getElementById("searchInput");
 const emptyState = document.getElementById("emptyState");
 
+//DATA FIELDS FOR PATIENT FORM
 const fields = ["firstName", "lastName", "dob", "height", "weight", "sex", "mobile", "email"];
 
+// ---------------- REGEX VALIDATION ----------------
 const validators = {
   firstName: v => /^[A-Za-z]{2,12}$/.test(v),
   lastName: v =>
@@ -24,7 +26,7 @@ const validators = {
   email: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)
 };
 
-// ---------- Utility ----------
+// ---------------- STORAGE FOR PATIENT DETAILS ----------------
 function getPatients() {
   return JSON.parse(localStorage.getItem("patients") || "[]");
 }
@@ -33,13 +35,14 @@ function savePatients(data) {
   localStorage.setItem("patients", JSON.stringify(data));
 }
 
+// ---------------- STATISTICS UTILITIES ----------------
 function getAge(dob) {
   const diff = Date.now() - new Date(dob);
   return new Date(diff).getUTCFullYear() - 1970;
 }
 
-function calculateBMI(w, h) {
-  return (w / ((h / 100) ** 2)).toFixed(1);
+function calculateBMI(weight, height) {
+  return (weight / ((height / 100) ** 2)).toFixed(1);
 }
 
 function bmiCategory(bmi) {
@@ -49,7 +52,7 @@ function bmiCategory(bmi) {
   return "Obese";
 }
 
-// ---------- Validation ----------
+// ---------------- INLINE VALIDATION ----------------
 fields.forEach(id => {
   const input = document.getElementById(id);
   input.addEventListener("input", () => validateField(input));
@@ -59,16 +62,17 @@ function validateField(input) {
   const valid = validators[input.id](input.value);
   input.nextElementSibling.textContent = valid ? "" : "Invalid input";
   return valid;
+
 }
 
-// ---------- Form Submit ----------
+// ---------------- FORM SUBMIT ----------------
 form.addEventListener("submit", e => {
   e.preventDefault();
 
   if (!fields.every(id => validateField(document.getElementById(id)))) return;
 
   const patients = getPatients();
-  const id = form.patientId.value || crypto.randomUUID();
+  const id = form.patientId.value || generateId();
 
   const patient = {
     id,
@@ -88,10 +92,11 @@ form.addEventListener("submit", e => {
 
   savePatients(patients);
   form.reset();
+  form.patientId.value = "";
   render();
 });
 
-// ---------- Render ----------
+// ---------------- RENDER ----------------
 function render(filter = "") {
   const patients = getPatients().filter(p =>
     `${p.firstName} ${p.lastName} ${p.mobile}`.toLowerCase().includes(filter)
@@ -102,42 +107,56 @@ function render(filter = "") {
 
   patients.forEach(p => {
     const bmi = calculateBMI(p.weight, p.height);
-    table.innerHTML += `
-      <tr>
-        <td>${p.firstName} ${p.lastName}</td>
-        <td>${getAge(p.dob)}</td>
-        <td>${p.sex}</td>
-        <td>${bmi}</td>
-        <td>${bmiCategory(bmi)}</td>
-        <td>
-          <button onclick="editPatient('${p.id}')">Edit</button>
-          <button onclick="deletePatient('${p.id}')">Delete</button>
-        </td>
-      </tr>
+
+    const row = document.createElement("tr");
+    row.innerHTML = `
+      <td>${p.firstName} ${p.lastName}</td>
+      <td>${getAge(p.dob)}</td>
+      <td>${p.sex}</td>
+      <td>${bmi}</td>
+      <td>${bmiCategory(bmi)}</td>
+      <td>
+        <button data-edit="${p.id}">Edit</button>
+        <button data-delete="${p.id}">Delete</button>
+      </td>
     `;
+    table.appendChild(row);
   });
 
   generateStats();
 }
 
-// ---------- CRUD ----------
-window.editPatient = id => {
-  const p = getPatients().find(p => p.id === id);
-  Object.keys(p).forEach(k => form[k] && (form[k].value = p[k]));
-};
+// ---------------- EVENT LISTENER ----------------
+table.addEventListener("click", e => {
+  if (e.target.dataset.edit) editPatient(e.target.dataset.edit);
+  if (e.target.dataset.delete) deletePatient(e.target.dataset.delete);
+});
 
-window.deletePatient = id => {
+// ---------------- EDIT ----------------
+function editPatient(id) {
+  const p = getPatients().find(p => p.id === id);
+  if (!p) return;
+
+  Object.keys(p).forEach(k => {
+    if (form[k]) form[k].value = p[k];
+  });
+
+  form.patientId.value = p.id;
+}
+
+// -------------- DELETE ---------------
+function deletePatient(id) {
   if (!confirm("Delete this patient?")) return;
   savePatients(getPatients().filter(p => p.id !== id));
   render();
-};
+}
 
-// ---------- Search ----------
+// ---------------- SEARCH ----------------
 searchInput.addEventListener("input", e =>
   render(e.target.value.toLowerCase())
 );
 
-// ---------- Statistics ----------
+// ---------------- STATISTICS ----------------
 function generateStats() {
   const patients = getPatients();
   const bmiBySex = { male: [], female: [] };
@@ -162,9 +181,13 @@ function generateStats() {
     <li>Total Patients: ${patients.length}</li>
     <li>Average BMI (Male): ${avg("male")}</li>
     <li>Average BMI (Female): ${avg("female")}</li>
-    <li>BMI Categories: ${JSON.stringify(bmiCount)}</li>
+    <li>Patient count by BMI category: ${JSON.stringify(bmiCount)}</li>
     <li>Females aged ≥ 50: ${females50}</li>
   `;
 }
 
+function generateId() {
+    return "id-" + Date.now() + "-" + Math.floor(Math.random() * 100000);
+  }
+  
 render();

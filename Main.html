@@ -7,50 +7,55 @@
   <link rel="stylesheet" href="Main.css" />
 </head>
 <body>
+
 <header>
   <h1>Patient Management System</h1>
 </header>
 
 <main>
+
   <!-- Patient Form -->
   <section>
     <h2>Add / Edit Patient</h2>
+
     <form id="patientForm" novalidate>
-      <input type="hidden" id="patientId" />
 
+        <input type="hidden" id="patientId" name="patientId" />
+
+    <!--Input fields within the form-->
       <div class="field">
-        <label>First Name</label>
-        <input id="firstName" />
+        <label for="firstName">First Name</label>
+        <input id="firstName" name="firstName" />
         <small class="error"></small>
       </div>
 
       <div class="field">
-        <label>Last Name</label>
-        <input id="lastName" />
+        <label for="lastName">Last Name</label>
+        <input id="lastName" name="lastName" />
         <small class="error"></small>
       </div>
 
       <div class="field">
-        <label>Date of Birth</label>
-        <input type="date" id="dob" />
+        <label for="dob">Date of Birth</label>
+        <input type="date" id="dob" name="dob" />
         <small class="error"></small>
       </div>
 
       <div class="field">
-        <label>Height (cm)</label>
-        <input type="number" id="height" />
+        <label for="height">Height (cm)</label>
+        <input type="number" id="height" name="height" />
         <small class="error"></small>
       </div>
 
       <div class="field">
-        <label>Weight (kg)</label>
-        <input type="number" id="weight" />
+        <label for="weight">Weight (kg)</label>
+        <input type="number" id="weight" name="weight" />
         <small class="error"></small>
       </div>
 
       <div class="field">
-        <label>Sex</label>
-        <select id="sex">
+        <label for="sex">Sex</label>
+        <select id="sex" name="sex">
           <option value="">Select</option>
           <option value="male">Male</option>
           <option value="female">Female</option>
@@ -59,20 +64,20 @@
       </div>
 
       <div class="field">
-        <label>Mobile</label>
-        <input id="mobile" />
+        <label for="mobile">Mobile</label>
+        <input id="mobile" name="mobile" />
         <small class="error"></small>
       </div>
 
       <div class="field">
-        <label>Email</label>
-        <input id="email" />
+        <label for="email">Email</label>
+        <input id="email" name="email" />
         <small class="error"></small>
       </div>
 
       <div class="field">
-        <label>Health Info (optional)</label>
-        <textarea id="health"></textarea>
+        <label for="health">Health Info (optional)</label>
+        <textarea id="health" name="health"></textarea>
       </div>
 
       <button type="submit">Save Patient</button>
@@ -80,15 +85,16 @@
     </form>
   </section>
 
-  <!-- Search -->
+  <!-- Patient Search-->
   <section>
     <h2>Search Patient</h2>
     <input id="searchInput" placeholder="Search by name or mobile..." />
   </section>
 
-  <!-- Patient List -->
+  <!-- Patient List With Detaisl-->
   <section>
     <h2>All Patients</h2>
+
     <table>
       <thead>
         <tr>
@@ -100,18 +106,24 @@
           <th>Actions</th>
         </tr>
       </thead>
+
+    
       <tbody id="patientTable"></tbody>
     </table>
+
     <p id="emptyState"></p>
   </section>
 
-  <!-- Statistics -->
+  <!-- Statistics Section -->
   <section>
     <h2>Statistics</h2>
     <ul id="stats"></ul>
   </section>
+
 </main>
 
-<script type="module" src="Main.js"></script>
+<!-- Script loaded with Defer -->
+<script src="Main.js" defer></script>
+
 </body>
 </html>
